@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ortho Cloud Mattress Pvt. Ltd. – Dealer Desk</title>
+<meta name="theme-color" content="#04245D">
+<style>
+:root{--navy:#04245D;--navy2:#0A2E6E;--ice:#EEF5FC;--sky:#9CC3EA;--sky2:#DCEAF8;--grey:#D5DDE8;--text:#1B2A44;--muted:#5B6B84;--ok:#1E8E5A}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--text);background:#F4F7FB;-webkit-text-size-adjust:100%}
+header{background:linear-gradient(135deg,var(--navy2),#021640);color:#fff;padding:20px 18px 54px;position:relative;overflow:hidden}
+header .wrap{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:14px}
+svg.logo{width:74px;height:54px;flex:0 0 auto;border-radius:7px;box-shadow:0 0 0 2px #fff}
+.brand{font-family:Georgia,"Times New Roman",serif;font-size:22px;letter-spacing:3px}
+.brand2{font-family:Georgia,"Times New Roman",serif;font-size:12.5px;letter-spacing:2.6px;margin-top:2px}
+.tag{font-size:10.5px;letter-spacing:2px;color:#BFD9F2;margin-top:5px}
+.eff{font-size:12px;color:#DCEAF8;margin-top:8px}
+header svg.wave{position:absolute;left:0;bottom:-1px;width:100%;height:40px}
+main{max-width:560px;margin:-34px auto 0;padding:0 14px 40px;position:relative}
+.tabs{display:flex;background:#fff;border-radius:14px;padding:5px;box-shadow:0 4px 18px rgba(4,36,93,.12);gap:5px}
+.tab{flex:1;border:0;background:transparent;padding:12px 8px;border-radius:10px;font-size:15px;font-weight:600;color:var(--navy);cursor:pointer}
+.tab.on{background:var(--navy);color:#fff}
+.card{background:#fff;border-radius:14px;padding:18px;margin-top:14px;box-shadow:0 2px 10px rgba(4,36,93,.07)}
+h2{font-size:17px;color:var(--navy);margin-bottom:4px}
+.sub{font-size:13px;color:var(--muted);margin-bottom:14px;line-height:1.45}
+label{display:block;font-size:12.5px;font-weight:600;color:var(--navy);margin:12px 0 5px}
+select,input,textarea{width:100%;font-size:16px;padding:11px 12px;border:1.5px solid var(--grey);border-radius:10px;background:#fff;color:var(--text);font-family:inherit}
+select:focus,input:focus,textarea:focus{outline:none;border-color:var(--navy)}
+textarea{min-height:76px;resize:vertical}
+.row{display:flex;gap:10px}.row>div{flex:1}
+.qty{display:flex;align-items:center;border:1.5px solid var(--grey);border-radius:10px;overflow:hidden}
+.qty button{width:44px;height:44px;border:0;background:var(--ice);font-size:20px;color:var(--navy);cursor:pointer}
+.qty input{border:0;text-align:center;border-radius:0;padding:10px 0}
+.price{margin-top:12px;background:var(--ice);border-radius:10px;padding:11px 13px;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted)}
+.price b{font-size:18px;color:var(--navy)}
+.warr{display:inline-block;background:var(--navy);color:#fff;border-radius:6px;padding:2px 7px;font-size:11.5px;font-weight:600;margin-left:6px}
+.btn{display:block;width:100%;border:0;border-radius:11px;padding:14px;font-size:15.5px;font-weight:700;cursor:pointer;margin-top:14px;text-align:center;text-decoration:none}
+.btn.sec{background:var(--sky2);color:var(--navy)}
+.btn.pri{background:var(--navy);color:#fff}
+.btn.wa{background:#1FA855;color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.cart{margin-top:6px}
+.item{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--grey);font-size:14px}
+.item:last-child{border-bottom:0}
+.item .n{font-weight:700;color:var(--navy)}
+.item .d{font-size:12.5px;color:var(--muted);margin-top:2px}
+.item .r{text-align:right;white-space:nowrap}
+.item .x{border:0;background:none;color:#B3261E;font-size:12.5px;cursor:pointer;margin-top:4px;padding:2px 0}
+.empty{font-size:13.5px;color:var(--muted);padding:6px 0}
+.total{display:flex;justify-content:space-between;margin-top:10px;padding-top:10px;border-top:2px solid var(--navy);font-weight:700;color:var(--navy)}
+.err{color:#B3261E;font-size:13px;margin-top:10px;display:none}
+.steps{counter-reset:s;list-style:none;margin-top:6px}
+.steps li{counter-increment:s;position:relative;padding-left:34px;margin:12px 0;font-size:14px;line-height:1.45}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;font-size:12.5px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.note{font-size:12.5px;color:var(--muted);background:var(--ice);border-radius:10px;padding:10px 12px;margin-top:12px;line-height:1.45}
+footer{text-align:center;font-size:12px;color:var(--muted);padding:6px 14px 30px}
+.hide{display:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ok);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="logo" preserveAspectRatio="xMidYMid meet" viewBox="9.24 11.04 269.52 193.92">
+<path fill-rule="evenodd" fill="rgb(1.568604%, 14.117432%, 36.470032%)" fill-opacity="1" d="M 33.261719 204.910156 L 254.738281 204.910156 C 267.886719 204.910156 278.644531 194.152344 278.644531 181.003906 L 278.644531 34.996094 C 278.644531 21.847656 267.886719 11.089844 254.738281 11.089844 L 33.261719 11.089844 C 20.113281 11.089844 9.355469 21.847656 9.355469 34.996094 L 9.355469 181.003906 C 9.355469 194.152344 20.113281 204.910156 33.261719 204.910156 "/>
+<path fill-rule="evenodd" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 40.539062 167.375 C 39.441406 159.878906 42.8125 152.34375 49.367188 151.464844 C 56.902344 150.453125 61.382812 156.949219 61.972656 163.746094 C 63.640625 182.851562 43.15625 185.296875 40.539062 167.375 Z M 77.625 180.058594 C 79.085938 179.875 78.121094 180.121094 78.484375 179.699219 C 76.878906 178.917969 75.835938 179.726562 75.636719 177.050781 C 75.523438 175.476562 75.410156 167.722656 75.90625 166.636719 C 76.375 165.621094 77.5 164.25 79.058594 164.359375 C 80.882812 164.488281 80.863281 166.683594 82.648438 165.660156 C 84.835938 164.40625 83.09375 160.125 78.371094 162.816406 C 76.355469 163.964844 75.863281 165.585938 75.761719 165.386719 C 75.738281 165.34375 75.671875 165.484375 75.613281 165.53125 L 75.59375 162.085938 C 74.769531 162.203125 73.621094 162.785156 72.5 163.046875 C 71.644531 163.246094 70.035156 163.246094 69.472656 163.992188 C 71.355469 164.6875 72.046875 163.902344 72.179688 166.652344 L 72.152344 177.234375 C 71.925781 179.320312 71.125 178.957031 69.4375 179.699219 C 69.804688 180.070312 69.257812 179.765625 69.9375 179.972656 L 73.988281 180.035156 C 74.800781 180.03125 75.601562 180.027344 76.414062 180.046875 C 76.648438 180.050781 77.441406 180.082031 77.625 180.058594 Z M 88.398438 163.363281 C 88.917969 166.792969 87.847656 175.359375 88.792969 177.929688 C 90 181.195312 95.085938 181.265625 97.59375 178.371094 C 99.1875 176.535156 96.308594 178.28125 96.273438 178.296875 C 95.398438 178.648438 94.585938 178.707031 93.6875 178.367188 C 92.261719 177.828125 91.941406 176.476562 91.925781 174.632812 C 91.894531 171.445312 91.664062 166.386719 92.003906 163.386719 C 92.992188 163.296875 94.011719 163.335938 95.007812 163.339844 C 98.359375 163.351562 97.195312 163.480469 97.542969 162.785156 C 97.207031 161.992188 98.03125 162.261719 96.246094 162.164062 L 92 162.175781 C 91.804688 160.449219 92.128906 158.578125 91.792969 157.28125 L 91.625 156.886719 C 90.621094 158.539062 90.671875 159.378906 89.28125 160.679688 C 87.128906 162.691406 86.214844 162.113281 85.566406 163.027344 Z M 181.8125 151.671875 C 182.125 151.96875 181.703125 151.703125 182.289062 151.921875 C 183.148438 152.246094 183.957031 151.984375 184.285156 153.449219 C 184.582031 154.777344 184.472656 177.210938 184.199219 178.085938 C 183.757812 179.515625 182.875 179.140625 181.746094 179.699219 C 182.203125 180.148438 181.800781 180.09375 183.910156 180.042969 C 185.074219 180.015625 189.714844 180.402344 190.394531 179.699219 C 189.363281 179.132812 188.320312 179.3125 187.925781 178.101562 C 187.550781 176.960938 187.898438 152.910156 187.75 149.996094 Z M 195.363281 172.933594 C 193.683594 160.773438 205.527344 159.214844 206.664062 169.542969 C 207.984375 181.527344 196.785156 183.257812 195.363281 172.933594 Z M 191.542969 172.449219 C 192.941406 184.085938 211.601562 182.695312 210.453125 170.082031 C 209.933594 164.402344 204.214844 161.441406 199.644531 162.039062 C 194.855469 162.667969 190.871094 166.886719 191.542969 172.449219 Z M 129.949219 163.054688 C 138.492188 160.40625 139.644531 177.328125 133.351562 179.386719 C 128.902344 180.84375 126.539062 176.84375 125.949219 173.160156 C 125.210938 168.582031 126.460938 164.136719 129.949219 163.054688 Z M 122.070312 172.449219 C 122.71875 177.46875 126.929688 180.949219 132.6875 180.421875 C 141.609375 179.605469 143.679688 168.019531 137.515625 164.011719 C 129.085938 158.535156 121.125 165.109375 122.070312 172.449219 Z M 231.292969 179.214844 C 231.023438 179 231.371094 179.195312 230.769531 178.957031 C 230.53125 178.859375 230.453125 178.867188 230.21875 178.78125 C 229.273438 178.441406 228.960938 178.082031 228.886719 176.546875 C 228.695312 172.589844 229.011719 166.480469 228.878906 162.050781 L 222.863281 163.269531 C 225.78125 164.691406 225.492188 162.21875 225.484375 171.242188 C 225.484375 173.613281 226.4375 177.457031 222.074219 178.269531 C 217.746094 179.078125 217.222656 176.015625 217.226562 172.449219 C 217.230469 169.015625 217.277344 165.519531 217.210938 162.09375 C 216.984375 162.113281 211.285156 163.257812 211.261719 163.269531 L 212.074219 163.648438 C 212.347656 163.734375 212.460938 163.695312 212.808594 163.84375 C 214.269531 164.480469 213.785156 166.800781 213.8125 169.308594 C 213.859375 173.269531 212.484375 181.429688 220.121094 180.40625 C 223.183594 179.992188 223.988281 178.035156 225.476562 177.277344 L 225.484375 180.21875 Z M 179.125 171.5 C 178.101562 172.144531 178.535156 173.09375 177.085938 175.046875 C 176.167969 176.28125 175.640625 176.765625 174.425781 177.695312 C 168.261719 182.421875 157.824219 177.800781 157.457031 166.171875 C 157.050781 153.234375 166.816406 148.773438 173.546875 152.867188 C 176.601562 154.722656 176.171875 155.710938 177.875 159.152344 C 178.40625 158.53125 178.007812 152.34375 177.945312 151.597656 C 175.921875 152.441406 176.667969 152.183594 173.828125 151.429688 C 172.5 151.074219 170.878906 150.714844 169.371094 150.597656 C 152.496094 149.304688 146.484375 172.199219 161.160156 179.023438 C 168.042969 182.226562 173.34375 179.699219 178.558594 178.257812 Z M 114.496094 171 C 114.496094 179.21875 115.15625 178.316406 112.074219 179.699219 C 112.398438 179.96875 112.019531 179.804688 112.664062 179.988281 C 113.175781 180.132812 112.601562 180.007812 113.113281 180.070312 L 118.695312 180.058594 C 119.355469 180.066406 120.152344 180.125 120.597656 179.632812 C 117.582031 178.671875 117.929688 179.164062 117.917969 173.414062 C 117.910156 168.734375 119.195312 161.273438 111.445312 162.085938 C 108.074219 162.441406 107.542969 164.230469 105.855469 165.214844 L 105.8125 150.0625 C 104.867188 150.351562 104.078125 150.726562 103.015625 150.992188 C 102.132812 151.214844 100.769531 151.335938 99.910156 151.671875 C 100.285156 152.082031 99.738281 151.6875 100.351562 151.957031 C 100.828125 152.164062 100.359375 151.96875 100.699219 152.070312 C 101.511719 152.324219 102.042969 152.113281 102.371094 153.507812 C 102.640625 154.65625 102.464844 171.734375 102.449219 174.140625 C 102.414062 180.183594 102.210938 178.644531 99.8125 179.699219 C 100.464844 180.269531 102.6875 180.027344 104.1875 180.03125 C 105.113281 180.035156 107.636719 180.296875 108.335938 179.699219 C 105.113281 178.320312 105.902344 179.078125 105.851562 170.757812 C 105.835938 168.40625 105.484375 166.875 106.496094 165.8125 C 107.421875 164.835938 108.34375 164.058594 110.226562 163.910156 C 114.578125 163.566406 114.496094 167.402344 114.496094 171 Z M 240.882812 162.898438 C 242.921875 162.484375 244.5625 163.371094 245.582031 164.417969 C 246.902344 165.773438 246.453125 167.734375 246.4375 170.035156 C 246.429688 171.523438 246.855469 175.269531 246.238281 176.316406 C 245.628906 177.347656 243.753906 178.457031 241.902344 178.40625 C 234.558594 178.210938 233.808594 164.347656 240.882812 162.898438 Z M 244.550781 151 C 244.847656 151.101562 244.976562 151.074219 245.289062 151.195312 C 245.976562 151.453125 245.976562 151.464844 246.238281 152.171875 C 246.695312 153.40625 246.433594 161.425781 246.445312 163.101562 C 244.421875 162.414062 243.789062 161.816406 241.164062 161.96875 C 230.902344 162.5625 229.578125 176.984375 237.300781 179.953125 C 241.578125 181.59375 244.273438 179.28125 246.429688 177.476562 L 246.460938 180.226562 L 252.242188 179.214844 L 250.734375 178.589844 C 250.34375 178.367188 250.070312 178.101562 249.929688 177.472656 C 249.550781 175.828125 250.253906 153.300781 249.808594 149.152344 L 243.917969 150.707031 Z M 35.921875 167.617188 C 37.054688 175.652344 44.023438 181.5 53.460938 180.40625 C 62.136719 179.402344 67.617188 171.859375 66.476562 163.296875 C 65.34375 154.8125 56.8125 149.828125 48.953125 150.578125 C 41.105469 151.332031 34.636719 158.554688 35.921875 167.617188 "/>
+<path fill-rule="evenodd" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 91.875 130.855469 C 92.09375 141.097656 89.871094 140.300781 104.253906 141.03125 C 131.601562 142.414062 163.851562 142.65625 191.070312 140.769531 C 199.378906 140.191406 198.566406 140.460938 198.578125 131.320312 C 198.578125 129.359375 198.480469 128.082031 196.910156 127.488281 C 195.128906 126.816406 158.570312 127.90625 152.828125 127.742188 C 142.1875 127.429688 131.164062 128 120.585938 127.699219 C 115.171875 127.546875 109.683594 127.613281 104.25 127.492188 C 96.359375 127.316406 91.796875 125.859375 91.875 130.855469 Z M 117.335938 113.757812 C 122.566406 113.75 122.09375 114.253906 126.679688 111.058594 C 126.691406 107.8125 121.8125 105.597656 118.902344 104.636719 C 115.253906 103.4375 110.367188 103.042969 106.253906 103.425781 C 92.640625 104.691406 87.660156 113.886719 95.191406 113.824219 Z M 198.476562 123.527344 C 199.339844 121.714844 197.261719 117.785156 196.15625 116.679688 C 195.132812 115.65625 194.445312 114.886719 193.1875 114.082031 C 189.546875 111.761719 185.738281 111.507812 180.996094 111.515625 C 173.421875 111.53125 142.351562 111.214844 136.210938 111.777344 C 131.167969 112.242188 128.976562 113.539062 125.226562 115.574219 C 120.230469 118.28125 103.519531 115.035156 96.96875 117.238281 C 93.960938 118.25 91.304688 121.007812 92.007812 123.433594 C 92.355469 124.628906 93.585938 124.417969 94.675781 124.429688 L 139.476562 124.699219 C 149.460938 124.703125 159.441406 124.738281 169.421875 124.679688 L 192.070312 124.476562 C 193.90625 124.4375 197.785156 124.992188 198.476562 123.527344 "/>
+<path fill-rule="evenodd" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 111.234375 73.496094 C 112.75 68.914062 112.277344 66.035156 114.757812 61.398438 C 118.523438 54.363281 123.753906 49.597656 131.128906 46.6875 C 152.339844 38.316406 175.136719 50.703125 177.394531 73.222656 C 179.011719 73.570312 187.050781 72.207031 190.84375 72.597656 C 212.328125 74.828125 223.300781 97.074219 214.914062 114.558594 C 211.914062 120.8125 207.324219 125.089844 201.523438 128.246094 C 201.875 129.027344 201.910156 130.070312 201.910156 131.378906 C 201.90625 134.234375 201.96875 136.292969 201.882812 137.792969 C 204.347656 136.804688 211.578125 132.5625 212.964844 131.542969 C 224.296875 123.230469 229.511719 108.292969 226.417969 93.527344 C 224.265625 83.253906 218.449219 76.066406 212.601562 71.71875 C 204.015625 65.335938 198.292969 64.007812 185.527344 63.558594 C 184.585938 62.128906 183.765625 59.242188 182.84375 57.519531 C 175.414062 43.679688 160.898438 35.390625 144.214844 35.425781 C 131.503906 35.453125 119.144531 39.457031 112.148438 48.542969 C 104.71875 58.183594 106.777344 57.03125 103.277344 63.539062 C 96.683594 63.90625 93.207031 63.703125 86.964844 65.78125 C 62.863281 73.804688 52.644531 101.925781 67.910156 124.308594 C 72.367188 130.839844 80.335938 137.480469 88.394531 139.113281 C 88.105469 137.472656 88.332031 134.910156 88.253906 130.839844 C 88.242188 130.167969 88.300781 129.597656 88.421875 129.113281 C 82.941406 126.207031 80.375 124.773438 76.664062 120.097656 C 66.339844 107.070312 68.820312 85.5625 86.300781 76.148438 C 96.832031 70.480469 105.113281 73.863281 111.234375 73.496094 "/>
+</svg>
+
+  <div><div class="brand">ORTHO CLOUD</div><div class="brand2">MATTRESS PVT. LTD.</div><div class="tag">DEALER DESK</div><div class="eff" id="eff"></div></div>
+ </div>
+ <svg class="wave" viewBox="0 0 400 40" preserveAspectRatio="none"><path d="M0,22 C60,4 120,4 180,18 C240,32 300,32 400,12 L400,40 L0,40 Z" fill="#F4F7FB"/></svg>
+</header>
+<main>
+ <div class="tabs"><button class="tab on" data-t="order">Place Order</button><button class="tab" data-t="warranty">Register Warranty</button></div>
+
+ <section id="order">
+  <div class="card">
+   <h2>Add mattresses</h2>
+   <p class="sub">Choose the model and size. The MRP comes from the current Ortho Cloud Mattress Pvt. Ltd. price list.</p>
+   <label for="series">Series</label><select id="series"></select>
+   <div class="row">
+    <div><label for="model">Model</label><select id="model"></select></div>
+    <div><label for="qty">Quantity</label><div class="qty"><button type="button" id="minus" aria-label="Decrease">−</button><input id="qty" type="number" inputmode="numeric" min="1" value="1"><button type="button" id="plus" aria-label="Increase">+</button></div></div>
+   </div>
+   <label for="size">Size</label><select id="size"></select>
+   <div class="price"><span>MRP per piece <span class="warr" id="warr"></span></span><b id="mrp">–</b></div>
+   <button class="btn sec" id="add">+ Add to order</button>
+  </div>
+
+  <div class="card">
+   <h2>Your order</h2>
+   <div class="cart" id="cart"></div>
+   <div class="total hide" id="totalRow"><span id="totalLbl">Total at MRP</span><span id="total"></span></div>
+  </div>
+
+  <div class="card">
+   <h2>Dealer details</h2>
+   <div class="row">
+    <div><label for="dealer">Dealer / firm name *</label><input id="dealer" autocomplete="organization"></div>
+    <div><label for="city">City *</label><input id="city" autocomplete="address-level2"></div>
+   </div>
+   <label for="addr">Delivery address / note</label><textarea id="addr" placeholder="Delivery address, preferred date, any special instruction"></textarea>
+   <div class="err" id="err"></div>
+   <button class="btn wa" id="send">Send order on WhatsApp</button>
+   <p class="note">WhatsApp opens with your order typed out. Check it, then press send. Your details are not stored on this page.</p>
+  </div>
+ </section>
+
+ <section id="warranty" class="hide">
+  <div class="card">
+   <h2>Register a customer's warranty</h2>
+   <p class="sub">Register each mattress sold so the prorata warranty is on record from the purchase date.</p>
+   <ol class="steps">
+    <li>Keep the customer's name and phone number, and the invoice number, ready.</li>
+    <li>Take a clear photo of the bill.</li>
+    <li>Tap the button below and fill in the form.</li>
+   </ol>
+   <a class="btn pri" id="wbtn" target="_blank" rel="noopener">Open warranty form</a>
+   <p class="note" id="wnote">The form asks for customer name and phone, dealer name and city, model, size, invoice number, purchase date and a photo of the bill. Uploading the bill photo requires signing in to a Google account.</p>
+  </div>
+  <div class="card">
+   <h2>Prorata warranty by series</h2>
+   <div id="wlist"></div>
+  </div>
+ </section>
+</main>
+<footer id="foot"></footer>
+<div class="toast" id="toast"></div>
+<script>
+/* ===== SETTINGS: edit these two lines when needed ===== */
+const WHATSAPP_NUMBER = "918858688793";          // country code + number, digits only
+const WARRANTY_FORM_URL = "";                    // paste your Google Form link here, e.g. https://forms.gle/xxxx
+/* ===== PRICE DATA (from Ortho Cloud MRP effective 21 January 2027) ===== */
+const DATA = {"effective":"21 January 2027","sizes_in":["72x36","72x48","72x60","72x72","75x36","75x48","75x60","75x72","78x36","78x48","78x60","78x72","84x72"],"sizes_cm":["183x91","183x122","183x152","183x183","191x91","191x122","191x152","191x183","198x91","198x122","198x152","198x183","213x183"],"series":[{"name":"Ortho Elite","warranty":3,"models":[{"name":"Ortho Elite 04","mrp":[9640,12853,16067,19280,10042,13389,16736,20083,10443,13924,17406,20887,22493]},{"name":"Ortho Elite 05","mrp":[11294,15059,18823,22588,11765,15686,19608,23529,12235,16314,20392,24470,26353]}]},{"name":"Ortho Bond","warranty":7,"models":[{"name":"Ortho Bond 04","mrp":[10710,14280,17850,21420,11156,14875,18594,22313,11603,15470,19338,23205,24990]},{"name":"Ortho Bond 05","mrp":[12557,16743,20928,25114,13080,17440,21800,26160,13603,18138,22672,27207,29300]},{"name":"Ortho Bond 06","mrp":[14427,19236,24045,28854,15028,20038,25047,30056,15629,20839,26049,31259,33663]}]},{"name":"Royale","warranty":5,"models":[{"name":"Royale 04","mrp":[9957,13276,16595,19914,10372,13829,17286,20744,10787,14382,17978,21574,23233]},{"name":"Royale 05","mrp":[11607,15476,19345,23214,12091,16121,20151,24181,12574,16766,20957,25149,27083]},{"name":"Royale 06","mrp":[13397,17863,22328,26794,13955,18607,23259,27910,14513,19351,24189,29027,31260]}]},{"name":"Imperial","warranty":7,"models":[{"name":"Imperial 04","mrp":[10874,14499,18123,21748,11327,15103,18878,22654,11780,15707,19634,23560,25373]},{"name":"Imperial 05","mrp":[12717,16956,21195,25434,13247,17663,22078,26494,13777,18369,22961,27554,29673]},{"name":"Imperial 06","mrp":[14547,19396,24245,29094,15153,20204,25255,30306,15759,21012,26265,31519,33943]}]},{"name":"Prestige","warranty":10,"models":[{"name":"Prestige 04","mrp":[10847,14463,18078,21694,11299,15065,18832,22598,11751,15668,19585,23502,25310]},{"name":"Prestige 05","mrp":[12677,16903,21128,25354,13205,17607,22009,26410,13733,18311,22889,27467,29580]},{"name":"Prestige 06","mrp":[14547,19396,24245,29094,15153,20204,25255,30306,15759,21012,26265,31519,33943]}]},{"name":"Bliss","warranty":4,"models":[{"name":"Bliss 04","mrp":[9644,12859,16073,19288,10046,13394,16743,20092,10448,13930,17413,20895,22503]},{"name":"Bliss 05","mrp":[11394,15192,18990,22788,11869,15825,19781,23738,12344,16458,20573,24687,26586]},{"name":"Bliss 06","mrp":[11394,15192,18990,22788,11869,15825,19781,23738,12344,16458,20573,24687,26586]}]},{"name":"Supreme","warranty":3,"models":[{"name":"Supreme 04","mrp":[9400,12533,15667,18800,9792,13056,16319,19583,10183,13578,16972,20367,21933]},{"name":"Supreme 05","mrp":[11107,14809,18512,22214,11570,15426,19283,23140,12033,16043,20054,24065,25916]},{"name":"Supreme 06","mrp":[13170,17560,21950,26340,13719,18292,22865,27438,14268,19023,23779,28535,30730]}]}]};
+
+const $ = id => document.getElementById(id);
+const inr = n => "₹" + Number(n).toLocaleString("en-IN");
+const fmtSize = (i) => DATA.sizes_in[i].replace("x"," × ") + " in (" + DATA.sizes_cm[i].replace("x"," × ") + " cm)";
+let cart = [];
+
+$("eff").textContent = "MRP effective " + DATA.effective;
+$("foot").textContent = "Ortho Cloud Mattress Pvt. Ltd. · Mattresses & Sleeping Solutions · MRP effective " + DATA.effective;
+
+DATA.series.forEach((s,i)=>$("series").add(new Option(s.name,i)));
+DATA.sizes_in.forEach((s,i)=>$("size").add(new Option(fmtSize(i),i)));
+function fillModels(){ const s=DATA.series[$("series").value]; $("model").innerHTML=""; s.models.forEach((m,i)=>$("model").add(new Option(m.name,i))); $("warr").textContent=s.warranty+" yrs warranty"; showPrice(); }
+function cur(){ const s=DATA.series[$("series").value], m=s.models[$("model").value], z=+$("size").value; return {s,m,z,mrp:m.mrp[z]}; }
+function showPrice(){ $("mrp").textContent = inr(cur().mrp); }
+$("series").onchange=fillModels; $("model").onchange=showPrice; $("size").onchange=showPrice;
+const q = () => Math.max(1, parseInt($("qty").value,10)||1);
+$("minus").onclick=()=>{$("qty").value=Math.max(1,q()-1)}; $("plus").onclick=()=>{$("qty").value=q()+1};
+fillModels();
+document.querySelectorAll("input,textarea,select").forEach(x=>x.addEventListener("input",()=>{$("err").style.display="none"}));
+
+function toast(t){ const e=$("toast"); e.textContent=t; e.classList.add("show"); setTimeout(()=>e.classList.remove("show"),1600); }
+$("add").onclick=()=>{
+  const c=cur(), qty=q();
+  const same=cart.find(x=>x.model===c.m.name && x.z===c.z);
+  if(same) same.qty+=qty; else cart.push({model:c.m.name, z:c.z, mrp:c.mrp, warranty:c.s.warranty, qty});
+  $("qty").value=1; $("err").style.display="none"; render(); toast("Added: "+c.m.name);
+};
+function render(){
+  const el=$("cart"); el.innerHTML="";
+  if(!cart.length){ el.innerHTML='<div class="empty">No items yet. Add a model and size above.</div>'; $("totalRow").classList.add("hide"); return; }
+  let tot=0, pcs=0;
+  cart.forEach((it,i)=>{ tot+=it.mrp*it.qty; pcs+=it.qty;
+    const d=document.createElement("div"); d.className="item";
+    d.innerHTML=`<div><div class="n">${it.model}</div><div class="d">${fmtSize(it.z)} · Qty ${it.qty}</div></div><div class="r"><div>${inr(it.mrp*it.qty)}</div><button class="x" data-i="${i}">Remove</button></div>`;
+    el.appendChild(d); });
+  el.querySelectorAll(".x").forEach(b=>b.onclick=()=>{cart.splice(+b.dataset.i,1);render();});
+  $("totalLbl").textContent=`Total at MRP (${pcs} pc${pcs>1?"s":""})`; $("total").textContent=inr(tot); $("totalRow").classList.remove("hide");
+}
+render();
+
+function buildMessage(){
+  let tot=0, pcs=0;
+  const lines=["*ORTHO CLOUD MATTRESS PVT. LTD. – NEW ORDER*","",`Dealer: ${$("dealer").value.trim()}`,`City: ${$("city").value.trim()}`,"","*Items*"];
+  cart.forEach((it,i)=>{ tot+=it.mrp*it.qty; pcs+=it.qty;
+    lines.push(`${i+1}. ${it.model} – ${DATA.sizes_in[it.z].replace("x"," × ")} in (${DATA.sizes_cm[it.z].replace("x"," × ")} cm) – Qty ${it.qty} – MRP ${inr(it.mrp)} each`); });
+  lines.push("",`Total pieces: ${pcs}`,`Total at MRP: ${inr(tot)}`);
+  const a=$("addr").value.trim(); if(a){ lines.push("","*Delivery address / note*",a); }
+  lines.push("",`(Price list: MRP effective ${DATA.effective})`);
+  return lines.join("\n");
+}
+$("send").onclick=()=>{
+  const e=$("err"); e.style.display="none";
+  const miss=[]; if(!cart.length) miss.push("add at least one item"); if(!$("dealer").value.trim()) miss.push("enter the dealer name"); if(!$("city").value.trim()) miss.push("enter the city");
+  if(miss.length){ e.textContent="Please "+miss.join(", ")+"."; e.style.display="block"; return; }
+  window.location.href="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(buildMessage());
+};
+
+/* warranty tab */
+DATA.series.forEach(s=>{ const d=document.createElement("div"); d.className="item"; d.innerHTML=`<div><div class="n">${s.name}</div><div class="d">${s.models.map(m=>m.name).join(", ")}</div></div><div class="r"><span class="warr">${s.warranty} Years</span></div>`; $("wlist").appendChild(d); });
+if(WARRANTY_FORM_URL){ $("wbtn").href=WARRANTY_FORM_URL; }
+else { $("wbtn").removeAttribute("href"); $("wbtn").textContent="Warranty form coming soon"; $("wbtn").style.opacity=".5"; }
+
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{
+  document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===t));
+  $("order").classList.toggle("hide",t.dataset.t!=="order"); $("warranty").classList.toggle("hide",t.dataset.t!=="warranty");
+  if(location.hash!=="#"+t.dataset.t) history.replaceState(null,"","#"+t.dataset.t);
+});
+if(location.hash==="#warranty") document.querySelector('.tab[data-t="warranty"]').click();
+</script>
+</body>
+</html>
